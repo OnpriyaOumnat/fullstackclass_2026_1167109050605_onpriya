@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onpriya Oumnat — Computer Science Student | Portfolio</title>
+  <meta name="description" content="Portfolio of Onpriya Oumnat (อรปรียา อำนาจ), Computer Science student at RMUTT." />
+
+  <!-- ตั้งธีมก่อนหน้าเว็บแสดงผล -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: {
+        sans: ['Inter', 'Noto Sans Thai', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+      } } },
+    };
+  </script>
+
+  <!-- ฟอนต์และไอคอน -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-white text-slate-700 dark:bg-slate-950 dark:text-slate-300 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500/30">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#home" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <span data-initials>OO</span><span class="text-indigo-500">.</span>
+      </a>
+
+      <ul class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <li><a href="#about" class="nav-link hover:text-indigo-500 transition-colors">About</a></li>
+        <li><a href="#skills" class="nav-link hover:text-indigo-500 transition-colors">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-indigo-500 transition-colors">Projects</a></li>
+        <li><a href="#contact" class="nav-link hover:text-indigo-500 transition-colors">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Toggle dark mode"
+          class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/60 text-slate-700 backdrop-blur transition hover:scale-110 hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200">
+          <svg class="hidden h-5 w-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+        <button id="menuBtn" aria-label="Open menu" aria-expanded="false"
+          class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 text-slate-700 md:hidden dark:border-slate-700 dark:text-slate-200">
+          <svg id="menuIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white/95 backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95">
+      <ul class="flex flex-col px-5 py-4 text-base font-medium">
+        <li><a href="#about" class="mobile-link block rounded-lg px-3 py-3 hover:bg-slate-100 dark:hover:bg-slate-900">About</a></li>
+        <li><a href="#skills" class="mobile-link block rounded-lg px-3 py-3 hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a></li>
+        <li><a href="#projects" class="mobile-link block rounded-lg px-3 py-3 hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a></li>
+        <li><a href="#contact" class="mobile-link block rounded-lg px-3 py-3 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden pt-20">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div class="blob absolute -left-24 top-24 h-72 w-72 rounded-full bg-indigo-400/30 blur-3xl dark:bg-indigo-600/20"></div>
+        <div class="blob blob-delay absolute -right-16 bottom-16 h-80 w-80 rounded-full bg-fuchsia-400/25 blur-3xl dark:bg-fuchsia-600/15"></div>
+      </div>
+
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            Open to Internship Opportunities
+          </span>
+
+          <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+            Hello, I'm<br />
+            <span class="bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent" data-name>Onpriya Oumnat</span>
+          </h1>
+          <p class="mt-2 text-xl font-semibold text-slate-500 sm:text-2xl dark:text-slate-400" data-name-th>อรปรียา อำนาจ</p>
+
+          <p class="mt-5 min-h-[3.5rem] text-lg font-medium text-slate-600 sm:min-h-[2rem] sm:text-xl dark:text-slate-300">
+            <span id="typed" class="cursor">Computer Science Student at RMUTT | Aspiring Software Developer</span>
+          </p>
+
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-500 dark:text-slate-400">
+            Passionate about building clean, efficient, and user-centric digital experiences.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects"
+              class="group inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 hover:bg-indigo-500">
+              View Projects
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-100">
+              Contact Me
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-4 text-slate-500 dark:text-slate-400">
+            <a data-github-link href="https://github.com/OnpriyaOumnat" target="_blank" rel="noopener" aria-label="GitHub" class="transition hover:-translate-y-0.5 hover:text-indigo-500">
+              <i class="devicon-github-original text-2xl"></i>
+            </a>
+            <a data-email-link href="#" aria-label="Email" class="transition hover:-translate-y-0.5 hover:text-indigo-500">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal hidden lg:block">
+          <div class="relative mx-auto max-w-md rotate-1 transition duration-500 hover:rotate-0">
+            <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-indigo-500 to-fuchsia-500 opacity-30 blur-lg"></div>
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+                <span class="h-3 w-3 rounded-full bg-red-400"></span>
+                <span class="h-3 w-3 rounded-full bg-yellow-400"></span>
+                <span class="h-3 w-3 rounded-full bg-green-400"></span>
+                <span class="ml-3 font-mono text-xs text-slate-400">developer.js</span>
+              </div>
+<pre class="overflow-x-auto p-6 font-mono text-sm leading-7"><code><span class="text-fuchsia-500">const</span> <span class="text-sky-500">developer</span> = {
+  name: <span class="text-emerald-500">"Onpriya Oumnat"</span>,
+  university: <span class="text-emerald-500">"RMUTT"</span>,
+  major: <span class="text-emerald-500">"Computer Science"</span>,
+  skills: [<span class="text-emerald-500">"Python"</span>, <span class="text-emerald-500">"Java"</span>, <span class="text-emerald-500">"C"</span>, <span class="text-emerald-500">"JS"</span>],
+  lookingFor: <span class="text-emerald-500">"Internship"</span>,
+  openToWork: <span class="text-orange-500">true</span>
+};</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-14">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-500">About Me</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Education & Background</h2>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-5">
+          <div class="reveal lg:col-span-2">
+            <p class="text-lg leading-relaxed">
+              I'm a Computer Science student who enjoys turning ideas into working software, from full-stack web shops to AI-powered tools.
+              I'm eager to apply my academic knowledge in a <strong class="text-slate-900 dark:text-white">real-world internship</strong>
+              to build scalable applications and grow alongside experienced engineers.
+            </p>
+            <div class="mt-8 grid grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-slate-200 p-4 text-center dark:border-slate-800">
+                <p id="statProjects" class="text-2xl font-extrabold text-indigo-500">3</p>
+                <p class="mt-1 text-xs text-slate-500">Projects</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 p-4 text-center dark:border-slate-800">
+                <p id="statTech" class="text-2xl font-extrabold text-indigo-500">10</p>
+                <p class="mt-1 text-xs text-slate-500">Technologies</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 p-4 text-center dark:border-slate-800">
+                <p class="text-2xl font-extrabold text-indigo-500">∞</p>
+                <p class="mt-1 text-xs text-slate-500">Curiosity</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal lg:col-span-3">
+            <div class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 p-8 transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/60">
+              <div class="relative flex items-start gap-5">
+                <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/30">
+                  <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.42A12 12 0 0121 17.5 12 12 0 0012 20a12 12 0 00-9-2.5 12 12 0 012.84-6.92L12 14z"/></svg>
+                </div>
+                <div>
+                  <span class="inline-block rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">Currently Studying</span>
+                  <h3 class="mt-3 text-xl font-bold text-slate-900 dark:text-white">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</h3>
+                  <p class="text-sm text-slate-500">Rajamangala University of Technology Thanyaburi (RMUTT)</p>
+                </div>
+              </div>
+              <dl class="relative mt-8 space-y-5 border-l-2 border-indigo-500/30 pl-6">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Faculty</dt>
+                  <dd class="mt-1 font-medium text-slate-800 dark:text-slate-200">คณะวิทยาศาสตร์และเทคโนโลยี</dd>
+                  <dd class="text-sm text-slate-500">Faculty of Science and Technology</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-slate-400">Major</dt>
+                  <dd class="mt-1 font-medium text-slate-800 dark:text-slate-200">สาขาวิทยาการคอมพิวเตอร์</dd>
+                  <dd class="text-sm text-slate-500">Computer Science</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="bg-slate-50 py-24 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-14 text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-500">What I Work With</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Skills & Tech Stack</h2>
+        </div>
+        <div id="skillsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-indigo-500">Portfolio</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Featured Projects</h2>
+          </div>
+          <div id="filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects"></div>
+        </div>
+        <div id="projectsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+
+        <div class="mt-12 text-center">
+          <a data-github-link href="https://github.com/OnpriyaOumnat" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-100">
+            <i class="devicon-github-original text-lg"></i> See all repositories on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="bg-slate-50 py-24 dark:bg-slate-900/40">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-14 text-center">
+          <p class="text-sm font-semibold uppercase tracking-widest text-indigo-500">Get In Touch</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">Let's Work Together</h2>
+          <p class="mx-auto mt-4 max-w-xl text-slate-500 dark:text-slate-400">
+            I'm actively looking for internship opportunities. Whether you have a role, a question, or just want to say hi, my inbox is open.
+          </p>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-5">
+          <div class="reveal space-y-4 lg:col-span-2">
+            <div class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-400 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+              <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email</p>
+                <a data-email-link data-email-text href="#" class="block truncate font-medium text-slate-800 hover:text-indigo-500 dark:text-slate-100">aonppreeyaa@gmail.com</a>
+              </div>
+              <button id="copyEmail" aria-label="Copy email" title="Copy email"
+                class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-indigo-500 dark:hover:bg-slate-800">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+              </button>
+            </div>
+
+            <a data-github-link href="https://github.com/OnpriyaOumnat" target="_blank" rel="noopener"
+              class="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-400 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+              <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+                <i class="devicon-github-original text-2xl"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">GitHub</p>
+                <p class="truncate font-medium text-slate-800 group-hover:text-indigo-500 dark:text-slate-100">@OnpriyaOumnat</p>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-500">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</p>
+                <p class="font-medium text-slate-800 dark:text-slate-100">Pathum Thani, Thailand</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" novalidate
+            class="reveal space-y-5 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="mb-2 block text-sm font-medium">Name</label>
+                <input id="name" name="name" type="text" placeholder="John Doe"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+              </div>
+              <div>
+                <label for="email" class="mb-2 block text-sm font-medium">Email</label>
+                <input id="email" name="email" type="email" placeholder="john@company.com"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="mb-2 block text-sm font-medium">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Internship Opportunity"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+            </div>
+            <div>
+              <label for="message" class="mb-2 block text-sm font-medium">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Hi Onpriya! I'd like to talk about..."
+                class="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 dark:border-slate-700 dark:bg-slate-800 dark:text-white"></textarea>
+            </div>
+            <p id="formError" class="hidden text-sm font-medium text-red-500"></p>
+            <button type="submit"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 hover:bg-indigo-500 sm:w-auto">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-200 py-8 dark:border-slate-800">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm text-slate-500 sm:flex-row sm:px-8">
+      <p>© <span id="year">2025</span> <span data-name>Onpriya Oumnat</span> (<span data-name-th>อรปรียา อำนาจ</span>)</p>
+      <a href="#home" class="hover:text-indigo-500">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <a href="#home" id="toTop" aria-label="Back to top"
+    class="pointer-events-none fixed bottom-6 right-6 z-40 grid h-12 w-12 translate-y-4 place-items-center rounded-full bg-indigo-600 text-white opacity-0 shadow-lg shadow-indigo-500/40 transition-all duration-300 hover:bg-indigo-500">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </a>
+
+  <div id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-10 rounded-full bg-slate-900 px-5 py-3 text-sm font-medium text-white opacity-0 shadow-xl transition-all duration-300 dark:bg-white dark:text-slate-900">
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
