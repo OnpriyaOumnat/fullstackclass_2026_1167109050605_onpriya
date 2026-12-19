@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Form</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script>
+        var products = [];
+        var cart = []; // { productIndex, qty }
+
+        const categoryLabels = {
+            electronics: 'Electronics',
+            clothing: 'Clothing',
+            books: 'Books'
+        };
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function formatPrice(value) {
+            return '฿' + Number(value).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function showToast(message) {
+            document.getElementById('toast-message').textContent = message;
+            var toastEl = document.getElementById('toast-container');
+            var toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+            toast.show();
+        }
+
+        function submitForm() {
+            const productName = document.getElementById('productName').value.trim();
+            const productDescription = document.getElementById('productDescription').value.trim();
+            const productCategory = document.getElementById('productCategory').value;
+            const priceValue = document.getElementById('productPrice').value;
+            const isActive = document.getElementById('active').checked;
+
+            if (!productName || priceValue === '' || Number(priceValue) < 0) {
+                showToast('Please enter all required fields (name and a valid price).');
+                return;
+            }
+
+            const product = {
+                name: productName,
+                description: productDescription,
+                category: productCategory,
+                price: parseFloat(priceValue),
+                active: isActive
+            };
+
+            // Save product to the products array
+            products.push(product);
+
+            // Reset form after save
+            document.getElementById('productName').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productCategory').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('active').checked = false;
+
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+
+            const searchQuery = document.getElementById('keyword').value.toLowerCase();
+            const categoryFilter = document.getElementById('filterCategory').value;
+
+            // keep original index so "Add to cart" refers to the right product
+            let filteredProducts = [];
+            products.forEach((product, index) => {
+                const matchKeyword =
+                    product.name.toLowerCase().includes(searchQuery) ||
+                    product.description.toLowerCase().includes(searchQuery) ||
+                    product.category.toLowerCase().includes(searchQuery);
+                const matchCategory = !categoryFilter || product.category === categoryFilter;
+
+                if (matchKeyword && matchCategory) {
+                    filteredProducts.push({ product, index });
+                }
+            });
+
+            if (filteredProducts.length === 0) {
+                productList.innerHTML = '<div class="col-12 text-muted">No products found.</div>';
+                return;
+            }
+
+            filteredProducts.forEach(({ product, index }) => {
+                const productItem = document.createElement('div');
+                productItem.className = 'mb-2 p-2 col-12 col-md-6 col-lg-4';
+                productItem.innerHTML = `
+                    <div class="card shadow-sm">
+                        <div class="row">
+                            <div class="col-12-md col-lg-4">
+                                <img src="https://placehold.co/150" class="card-img-top">
+                            </div>
+                            <div class="col-12-md col-lg-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">${escapeHtml(product.name)}</h5>
+                                    <p class="card-text">${escapeHtml(product.description)}</p>
+                                    <p class="card-text fw-bold text-primary">${formatPrice(product.price)}</p>
+                                    <p class="card-text">
+                                        <small class="text-muted">${escapeHtml(categoryLabels[product.category] || '-')}
+                                                - ${product.active ? 'Active' : 'Inactive'}
+                                        </small>
+                                    </p>
+                                    <button type="button" class="btn btn-success btn-sm"
+                                            onclick="addToCart(${index})"
+                                            ${product.active ? '' : 'disabled'}>
+                                        <i class="bi bi-cart-plus"></i> Add to cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productList.appendChild(productItem);
+            });
+        }
+
+        function addToCart(productIndex) {
+            const item = cart.find((c) => c.productIndex === productIndex);
+            if (item) {
+                item.qty += 1;
+            } else {
+                cart.push({ productIndex: productIndex, qty: 1 });
+            }
+            displayCart();
+        }
+
+        function changeQty(productIndex, delta) {
+            const item = cart.find((c) => c.productIndex === productIndex);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                removeFromCart(productIndex);
+                return;
+            }
+            displayCart();
+        }
+
+        function removeFromCart(productIndex) {
+            cart = cart.filter((c) => c.productIndex !== productIndex);
+            displayCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            displayCart();
+        }
+
+        function displayCart() {
+            const cartList = document.getElementById('cartList');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartCount = document.getElementById('cartCount');
+            cartList.innerHTML = '';
+
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Your cart is empty.</td></tr>';
+            }
+
+            cart.forEach((item) => {
+                const product = products[item.productIndex];
+                const subtotal = product.price * item.qty;
+                total += subtotal;
+                count += item.qty;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${escapeHtml(product.name)}</td>
+                    <td class="text-end">${formatPrice(product.price)}</td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-secondary"
+                                    onclick="changeQty(${item.productIndex}, -1)">-</button>
+                            <span class="btn btn-light disabled">${item.qty}</span>
+                            <button type="button" class="btn btn-outline-secondary"
+                                    onclick="changeQty(${item.productIndex}, 1)">+</button>
+                        </div>
+                    </td>
+                    <td class="text-end">${formatPrice(subtotal)}</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                onclick="removeFromCart(${item.productIndex})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                `;
+                cartList.appendChild(row);
+            });
+
+            cartTotal.textContent = formatPrice(total);
+            cartCount.textContent = count;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container py-3">
+        <button class="btn btn-secondary" type="button"
+                data-bs-toggle="collapse" data-bs-target="#productForm"
+                aria-expanded="false" aria-controls="productForm">
+            Collapse form
+        </button>
+        <form id="productForm" class="collapse hide mt-3">
+            <div class="mb-3">
+                <label for="productName" class="form-label">
+                    Product Name:
+                </label>
+                <input type="text"
+                       name="productName"
+                       id="productName"
+                       required
+                       class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="productDescription" class="form-label">
+                    Product Description:
+                </label>
+                <textarea
+                       name="productDescription"
+                       id="productDescription"
+                       class="form-control"
+                       rows="3"></textarea>
+                <div class="form-text">
+                    Please enter a brief description of the product.
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="productPrice" class="form-label">
+                    Price (฿):
+                </label>
+                <input type="number"
+                       name="productPrice"
+                       id="productPrice"
+                       min="0"
+                       step="0.01"
+                       required
+                       class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="productCategory" class="form-label">
+                    Product Category:
+                </label>
+                <select name="productCategory"
+                        id="productCategory"
+                        class="form-select">
+                    <option value="">Select a category</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="books">Books</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <input class="form-check-input"
+                        type="checkbox"
+                        name="active" id="active">
+                <label class="form-check-label" for="active">
+                    Active
+                </label>
+            </div>
+            <button type="button" class="btn btn-primary"
+                    onclick="submitForm()">
+                Submit
+            </button>
+        </form>
+
+        <!-- Search + category filter -->
+        <div class="row mt-3">
+            <div class="col-12 form border p-3">
+                <div class="input-group mb-3">
+                    <select class="form-select" id="filterCategory"
+                            style="max-width: 220px;"
+                            onchange="displayProducts()">
+                        <option value="">All categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="books">Books</option>
+                    </select>
+                    <input type="text" class="form-control"
+                            id="keyword"
+                            placeholder="Search products...">
+                    <button class="btn btn-outline-secondary"
+                            type="button"
+                            onclick="displayProducts()">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="mt-3 border p-3">
+            <h5>Products:</h5>
+            <div id="productList" class="row">
+            </div>
+        </div>
+
+        <!-- Cart -->
+        <div class="mt-3 border p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">
+                    <i class="bi bi-cart"></i> Cart
+                    <span class="badge text-bg-primary" id="cartCount">0</span>
+                </h5>
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearCart()">
+                    Clear cart
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="text-end">Price</th>
+                            <th class="text-center">Qty</th>
+                            <th class="text-end">Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartList">
+                        <tr><td colspan="5" class="text-center text-muted">Your cart is empty.</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">Total:</th>
+                            <th class="text-end fs-5" id="cartTotal">฿0.00</th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast" role="alert" id="toast-container">
+            <div class="toast-header">
+                <h5>Notify!</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close">
+                </button>
+            </div>
+            <div class="toast-body" id="toast-message">
+                Please enter all required fields.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
