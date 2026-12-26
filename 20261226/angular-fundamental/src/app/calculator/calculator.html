@@ -1,0 +1,25 @@
+<fieldset>
+  <legend>เครื่องคิดเลข</legend>
+
+  <div>
+    <label for="num1">ตัวแปรที่ 1:</label>
+    <input id="num1" type="text" [(ngModel)]="num1" (keyup.enter)="calculate()" />
+  </div>
+  <div>
+    <label for="operator">Operator (+, -, *, /):</label>
+    <input id="operator" type="text" maxlength="1" [(ngModel)]="operator" (keyup.enter)="calculate()" />
+  </div>
+  <div>
+    <label for="num2">ตัวแปรที่ 2:</label>
+    <input id="num2" type="text" [(ngModel)]="num2" (keyup.enter)="calculate()" />
+  </div>
+
+  <button type="button" (click)="calculate()">คำนวณ</button>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</fieldset>
+
+<!-- ส่งประวัติจาก Component หลักไปยัง Component ย่อย -->
+<app-calculation-history [items]="history()" />

@@ -1,0 +1,8 @@
+<h3>ประวัติการคำนวณ</h3>
+<ul>
+  @for (item of items(); track item.id) {
+    <li>{{ item.num1 }} {{ item.operator }} {{ item.num2 }} = {{ item.result }}</li>
+  } @empty {
+    <li>ยังไม่มีประวัติ</li>
+  }
+</ul>

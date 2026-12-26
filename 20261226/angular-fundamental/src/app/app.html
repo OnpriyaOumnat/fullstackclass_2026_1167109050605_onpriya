@@ -1,0 +1,52 @@
+<app-calculator />
+
+<div>
+    <fieldset>
+        <legend>Student Form</legend>
+        <div>
+            Name:
+            <input type="text" 
+                    placeholder="Enter Name"
+                    (change)="alert()"
+                    [(ngModel)]="name" />
+        </div>
+        <div>
+            Age: 
+            <input type="text" placeholder="Enter Age" 
+                    [(ngModel)]="age" />
+        </div>
+        <div>
+            Grade: 
+            <input type="number" placeholder="Enter Grade" 
+                   [(ngModel)]="grade" />
+        </div>
+        <div>
+            <input type="checkbox" 
+                 [(ngModel)]="isActive" /> Active
+        </div>
+        <div>
+            Preview: {{ name }} 
+                    - {{ age }} 
+                    - {{ grade }} 
+                    - {{ isActive }}
+        </div>
+        <div>
+            <button (click)="save()">
+                Submit
+            </button>
+        </div>
+    </fieldset>
+</div>
+<div>
+    @if(students != null 
+        && students.length > 0) {
+        @for(student of students; track student.id) {
+            <app-student-card 
+                [student]="student"
+                (deleteStudent)="deleteStudent($event)">
+            </app-student-card>
+        }
+    } @else {
+        <div>No Student</div>
+    }
+</div>
